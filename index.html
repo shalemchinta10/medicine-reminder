@@ -1,1 +1,612 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="Medicine Reminder - Never forget an important medicine again."
+    >
+
+    <meta name="theme-color" content="#16795b">
+
+    <title>💊 Medicine Reminder</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- =========================
+         HEADER
+    ========================== -->
+
+    <header class="hero">
+
+        <div class="hero-inner">
+
+            <div class="hero-content">
+
+                <div class="eyebrow">
+                    💚 CARE MADE SIMPLE
+                </div>
+
+                <h1>
+                    💊 Medicine Reminder
+                </h1>
+
+                <p>
+                    Never forget an important medicine again.
+                </p>
+
+            </div>
+
+            <div class="hero-pill">
+                WhatsApp Reminders
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- =========================
+         MAIN CONTENT
+    ========================== -->
+
+    <main class="container">
+
+
+        <!-- =========================
+             CREATE REMINDER
+        ========================== -->
+
+        <section class="card">
+
+            <div class="section-title">
+
+                <div>
+
+                    <h2 id="form-title">
+                        Create a reminder
+                    </h2>
+
+                    <p>
+                        Add a medicine and choose when the reminder should be sent.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <form id="reminder-form">
+
+                <!-- Hidden ID used when editing -->
+
+                <input
+                    type="hidden"
+                    id="editing-id"
+                >
+
+
+                <!-- PERSON INFORMATION -->
+
+                <div class="grid two">
+
+                    <label>
+                        Person's name *
+
+                        <input
+                            type="text"
+                            id="personName"
+                            placeholder="Mom"
+                            maxlength="80"
+                            required
+                        >
+                    </label>
+
+
+                    <label>
+                        Relationship
+
+                        <input
+                            type="text"
+                            id="relationship"
+                            placeholder="Mother"
+                            maxlength="40"
+                        >
+                    </label>
+
+                </div>
+
+
+                <!-- PHONE + MEDICINE -->
+
+                <div class="grid two">
+
+                    <label>
+                        WhatsApp number *
+
+                        <input
+                            type="tel"
+                            id="phone"
+                            placeholder="+91 9876543210"
+                            maxlength="20"
+                            inputmode="tel"
+                            required
+                        >
+
+                        <small>
+                            Use international format including country code.
+                        </small>
+
+                    </label>
+
+
+                    <label>
+                        Medicine name *
+
+                        <input
+                            type="text"
+                            id="medicine"
+                            placeholder="Blood pressure medicine"
+                            maxlength="120"
+                            required
+                        >
+                    </label>
+
+                </div>
+
+
+                <!-- DOSAGE + TIME -->
+
+                <div class="grid two">
+
+                    <label>
+                        Dosage
+
+                        <input
+                            type="text"
+                            id="dosage"
+                            placeholder="1 tablet"
+                            maxlength="80"
+                        >
+                    </label>
+
+
+                    <label>
+                        Reminder time *
+
+                        <input
+                            type="time"
+                            id="reminderTime"
+                            value="09:00"
+                            required
+                        >
+                    </label>
+
+                </div>
+
+
+                <!-- MESSAGE -->
+
+                <label>
+
+                    Reminder message *
+
+                    <textarea
+                        id="message"
+                        rows="4"
+                        maxlength="500"
+                        required
+                    >Good morning ❤️ Have you taken your medicine?</textarea>
+
+                    <small>
+                        You can customize the reminder message.
+                    </small>
+
+                </label>
+
+
+                <!-- DATES -->
+
+                <div class="grid two">
+
+                    <label>
+                        Start date *
+
+                        <input
+                            type="date"
+                            id="startDate"
+                            required
+                        >
+                    </label>
+
+
+                    <label>
+                        End date
+
+                        <input
+                            type="date"
+                            id="endDate"
+                        >
+
+                        <small>
+                            Leave empty for no end date.
+                        </small>
+
+                    </label>
+
+                </div>
+
+
+                <!-- REPEAT SCHEDULE -->
+
+                <div class="schedule-box">
+
+                    <div class="schedule-heading">
+                        Repeat schedule *
+                    </div>
+
+
+                    <label class="check-row">
+
+                        <input
+                            type="checkbox"
+                            id="daily"
+                            value="daily"
+                            checked
+                        >
+
+                        Every day
+
+                    </label>
+
+
+                    <div class="weekday-grid">
+
+                        <label>
+                            <input
+                                class="weekday"
+                                type="checkbox"
+                                value="mon"
+                            >
+                            Mon
+                        </label>
+
+
+                        <label>
+                            <input
+                                class="weekday"
+                                type="checkbox"
+                                value="tue"
+                            >
+                            Tue
+                        </label>
+
+
+                        <label>
+                            <input
+                                class="weekday"
+                                type="checkbox"
+                                value="wed"
+                            >
+                            Wed
+                        </label>
+
+
+                        <label>
+                            <input
+                                class="weekday"
+                                type="checkbox"
+                                value="thu"
+                            >
+                            Thu
+                        </label>
+
+
+                        <label>
+                            <input
+                                class="weekday"
+                                type="checkbox"
+                                value="fri"
+                            >
+                            Fri
+                        </label>
+
+
+                        <label>
+                            <input
+                                class="weekday"
+                                type="checkbox"
+                                value="sat"
+                            >
+                            Sat
+                        </label>
+
+
+                        <label>
+                            <input
+                                class="weekday"
+                                type="checkbox"
+                                value="sun"
+                            >
+                            Sun
+                        </label>
+
+                    </div>
+
+                </div>
+
+
+                <!-- TIMEZONE -->
+
+                <div class="grid two">
+
+                    <label>
+
+                        Timezone
+
+                        <select id="timezone">
+
+                            <option value="Asia/Kolkata">
+                                Asia/Kolkata (India)
+                            </option>
+
+                            <option value="Asia/Dubai">
+                                Asia/Dubai
+                            </option>
+
+                            <option value="Asia/Singapore">
+                                Asia/Singapore
+                            </option>
+
+                            <option value="Europe/London">
+                                Europe/London
+                            </option>
+
+                            <option value="Europe/Berlin">
+                                Europe/Berlin
+                            </option>
+
+                            <option value="America/New_York">
+                                America/New_York
+                            </option>
+
+                            <option value="America/Los_Angeles">
+                                America/Los_Angeles
+                            </option>
+
+                            <option value="Australia/Sydney">
+                                Australia/Sydney
+                            </option>
+
+                            <option value="UTC">
+                                UTC
+                            </option>
+
+                        </select>
+
+
+                        <small>
+                            Choose the recipient's local timezone.
+                        </small>
+
+                    </label>
+
+
+                    <!-- CONSENT -->
+
+                    <div class="consent">
+
+                        <label class="check-row">
+
+                            <input
+                                type="checkbox"
+                                id="consent"
+                                required
+                            >
+
+                            I have the recipient's permission
+                            to send these WhatsApp reminders.
+
+                        </label>
+
+                    </div>
+
+                </div>
+
+
+                <!-- BUTTONS -->
+
+                <div class="actions">
+
+                    <button
+                        class="primary"
+                        type="submit"
+                        id="save-btn"
+                    >
+                        Save reminder
+                    </button>
+
+
+                    <button
+                        class="secondary hidden"
+                        type="button"
+                        id="cancel-edit"
+                    >
+                        Cancel edit
+                    </button>
+
+                </div>
+
+
+                <!-- FORM STATUS -->
+
+                <div
+                    id="form-status"
+                    class="status"
+                    aria-live="polite"
+                ></div>
+
+            </form>
+
+        </section>
+
+
+
+        <!-- =========================
+             REMINDER DASHBOARD
+        ========================== -->
+
+        <section class="card">
+
+            <div class="section-title">
+
+                <div>
+
+                    <h2>
+                        💊 My medicine reminders
+                    </h2>
+
+                    <p>
+                        All your active medicine reminders.
+                    </p>
+
+                </div>
+
+
+                <button
+                    class="secondary"
+                    id="refresh-btn"
+                    type="button"
+                >
+                    Refresh
+                </button>
+
+            </div>
+
+
+            <div
+                id="reminders"
+                class="reminders"
+            >
+
+                <div class="empty">
+                    Loading reminders…
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =========================
+             REMINDER HISTORY
+        ========================== -->
+
+        <section class="card">
+
+            <div class="section-title">
+
+                <div>
+
+                    <h2>
+                        🕘 Reminder history
+                    </h2>
+
+                    <p>
+                        Recent WhatsApp reminder activity.
+                    </p>
+
+                </div>
+
+
+                <button
+                    class="secondary"
+                    id="history-refresh"
+                    type="button"
+                >
+                    Refresh
+                </button>
+
+            </div>
+
+
+            <div
+                id="history"
+                class="history"
+            >
+
+                <div class="empty">
+                    Loading history…
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =========================
+             PRIVACY NOTICE
+        ========================== -->
+
+        <section class="privacy">
+
+            <strong>
+                🔒 Privacy
+            </strong>
+
+
+            <p>
+
+                This application only collects the information
+                required to create and send your medicine reminders.
+
+                Your browser uses a random device ID to keep your
+                reminders separate from other users.
+
+            </p>
+
+
+            <p>
+
+                Never enter unnecessary medical information.
+
+                You should have the recipient's permission before
+                sending WhatsApp reminders.
+
+            </p>
+
+
+            <p>
+
+                This application is a reminder tool and does not
+                provide medical advice or replace a healthcare professional.
+
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <!-- =========================
+         JAVASCRIPT
+    ========================== -->
+
+    <script src="app.js"></script>
+
+</body>
+</html>
+```
 
