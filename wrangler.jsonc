@@ -1,1 +1,17 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
 
+  "name": "medicine-reminder",
+
+  "main": "src/index.js",
+
+  "compatibility_date": "2026-08-11",
+
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "medicine-reminder-db",
+      "database_id": "1e19bf2b-0c53-4b53-843f-dfe211b605fc"
+    }
+  ]
+}
